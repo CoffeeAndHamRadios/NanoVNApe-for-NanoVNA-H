@@ -1,0 +1,50 @@
+# NanoVNApe for NanoVNA H: Release Notes
+
+NanoVNApe is a more user-friendly interface for the NanoVNA, added on top of DiSlord's NanoVNA-D firmware (commit `794c04b`, firmware 1.2.52). These notes cover the NanoVNA-H (2.8", 320 × 240) builds. The full manual is the README of each release.
+
+---
+
+## NanoVNApe Companion V0.7 (18 December 2026)
+
+- The Companion now carries a version number, matching the H4 releases: `NanoVNApe Companion for NanoVNA H and H4 V0.7.html`. V0.7 shows in its title, footer and the first line of saved S1P/S2P files.
+- It works the same on the H as before. No firmware change: V0.1's bin is the same.
+
+---
+
+## NanoVNApe Companion update (with V0.1)
+
+- **Save S1P** and **Save S2P** buttons: save the sweep the NanoVNA is showing as a Touchstone file, calibration applied. Works on the H and the H4 (any NanoVNA-D firmware). Takes the place of the H's missing SD card for sweeps.
+- No firmware change: V0.1's bin is the same.
+
+---
+
+## V0.1
+
+**Files:** `NanoVNApe for NanoVNA H V0.1.bin`, `.patch`, `README.md`, plus `NanoVNApe Companion for NanoVNA H and H4 V0.7.html`
+**SHA-256 (bin):** `be387eec0c6e3dfbdc7648cca9af1ddb859de70e26b5852235fd5374da72e311`
+**Size:** 94,672 B of 98,304 B code (about 3.6 KB free); RAM 16,576 B, the same as stock.
+
+First NanoVNApe for the NanoVNA-H, built from NanoVNApe V0.6 for the H4.
+
+**What's in it**
+
+- Every NanoVNApe task: Antenna (SWR, Smith, movable marker, All HF), Cable (loss, length, faults), Insertion loss, R + jX with S11 phase, the calibration wizard, five named calibration slots, and Settings with the light theme.
+- Every screen laid out again for 320 × 240 with the H's 6 × 10 font. Buttons keep the same physical size as on the H4.
+- Settings gains **Tools**: Touch cal, Touch test, Version and DFU.
+
+**What's different from the H4**
+
+- **No Expert mode** and **no SD card saving**, so it fits the H's 96 KB. The stock MEASURE menu, trace smoothing, serial console, grid values, display flip and RLE screenshots are also left out. Flash stock NanoVNA-D for the H to get them back.
+- All HF uses 101 points (282 kHz steps). The cable tests sweep 2 to 202 MHz at 101 points, so length and fault location reach about 49 m at VF 0.66 (58 m at VF 0.78).
+- Five slots instead of seven. All HF band cells show the best SWR without its frequency. Phase is in whole degrees.
+
+**Also**
+
+- NanoVNApe Companion now detects the screen size and works with both the H and the H4.
+- One small fix shared with the H4 source: the settings flash write now reads its data byte by byte (it could read uninitialized data on the H's compiler). It will be in the next H4 release; V0.6 for the H4 is unaffected in practice.
+
+**Testing**
+
+- 129 checks on the PC simulator at 320 × 240: layout, every button reachable by touch and jog, nothing drawn off screen, sweeps, cable length and fault distances.
+- Built from a fresh clone with the patch; matches the released bin apart from the build time.
+- **Not yet tested on a real NanoVNA-H.**
