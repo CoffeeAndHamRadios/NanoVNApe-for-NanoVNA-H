@@ -1,6 +1,9 @@
 # NanoVNApe-for-NanoVNA-H
 USE AT YOUR OWN RISK & MAKE SURE YOU INSTALL THE CORRECT VERSION
 
+<img width="376" height="288" alt="image" src="https://github.com/user-attachments/assets/7da37ea7-f184-4d2c-bb14-6cce6bb9fb23" />
+
+
 # NanoVNApe for NanoVNA H
 
 NanoVNApe is a touch-friendly, task-based interface for the 2.8" NanoVNA-H. It is added on top of DiSlord's NanoVNA-D firmware (1.2.52).
